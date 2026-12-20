@@ -1,0 +1,22 @@
+{
+  "id": "/krovex-official-website/",
+  "name": "KROVEX",
+  "short_name": "KROVEX",
+  "description": "خانه رسمی برند KROVEX",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070d09",
+  "theme_color": "#07100b",
+  "icons": [
+    {
+      "src": "assets/krovex-brand-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
