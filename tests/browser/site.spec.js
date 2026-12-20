@@ -74,6 +74,7 @@ test('3D robot canvas initializes and responds to drag', async ({ page }) => {
 
 test('real account entry opens an accessible authentication panel', async ({ page }) => {
   await page.goto('/');
+  await expect.poll(() => page.evaluate(() => typeof window.supabase?.createClient)).toBe('function');
   const open = page.getByRole('button', { name: 'ورود / ثبت‌نام' });
   await expect(open).toBeVisible();
   await open.click();
