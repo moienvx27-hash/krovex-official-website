@@ -87,6 +87,11 @@ footer{text-align:center;color:var(--mut);padding:60px 20px 30px;font-size:13px}
 
 /* KROVEX immersive device + native-feeling app UI */
 .phone{perspective:1300px;transform-style:preserve-3d;will-change:transform;transition:box-shadow .3s}
+/* Real WebGL phone chassis; the live app remains accessible HTML above it. */
+.phone{background:transparent;box-shadow:none;isolation:isolate}
+#phone3d{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);z-index:0;display:block;pointer-events:none}
+.phone>.scr{z-index:1;box-shadow:inset 0 0 0 1px #8aa89755}
+.phone>.notch{z-index:5}
 .phone:before,.phone:after{content:"";position:absolute;z-index:7;top:118px;width:4px;height:74px;background:linear-gradient(#65766b,#17221b);box-shadow:0 0 0 1px #111;border-radius:4px}
 .phone:before{right:-5px}.phone:after{left:-5px;top:170px;height:48px}
 .scr{background:radial-gradient(ellipse at 50% 18%,#1d5938 0,#0a2418 38%,#050d08 100%)}
@@ -155,7 +160,7 @@ footer{text-align:center;color:var(--mut);padding:60px 20px 30px;font-size:13px}
 &gt; security_check: OK
 &gt; status: building</div>
 <div class="lab">
-<div class="phone" id="phone"><i class="notch"></i>
+<div class="phone" id="phone"><canvas id="phone3d" aria-hidden="true"></canvas><i class="notch"></i>
 <div class="scr" id="scr">
 <div class="sb"><b id="clk">9:41</b><span>▂▄▆ ▮</span></div>
 <div class="boot" id="boot"><div class="boot-brand">KROVEX</div><div class="boot-line">INTELLIGENCE · INTERACTION</div><div class="boot-bot" aria-hidden="true"><div class="head"></div><div class="eyes"></div><div class="body"></div><div class="core"></div></div><div class="boot-caption">در حال آماده‌سازی دستیار</div></div><div class="home" id="phone-home">
@@ -252,6 +257,28 @@ setTimeout(finishBoot,3200);
 $('app').onclick=()=>{finishBoot();scr.classList.add('open');showPage('assistant')};
 /* Phone tilt: drag anywhere except controls; 3D robot has its own pointer controls below. */
 let pDown=false,pX=0,pY=0,pRotY=-8,pRotX=3,pVel=0;
+/* Three.js chassis: rounded extruded frame, glass lip and physical side buttons. */
+const phoneCanvas=$('phone3d');
+if(window.THREE&&phoneCanvas){try{
+ const PT=THREE,pr=new PT.WebGLRenderer({canvas:phoneCanvas,alpha:true,antialias:true});
+ pr.setPixelRatio(Math.min(devicePixelRatio||1,2));pr.setClearColor(0x000000,0);
+ const ps=new PT.Scene(),pc=new PT.PerspectiveCamera(34,1,.1,30);pc.position.set(0,0,10);pc.lookAt(0,0,0);
+ ps.add(new PT.AmbientLight(0xb8d9c5,1.05));
+ const pl=new PT.DirectionalLight(0x7affad,2.1);pl.position.set(-3,5,7);ps.add(pl);
+ const pm=new PT.MeshStandardMaterial({color:0x26372d,metalness:.92,roughness:.22});
+ const pg=new PT.MeshStandardMaterial({color:0x07130c,metalness:.7,roughness:.2});
+ const edge=new PT.MeshStandardMaterial({color:0x62a77b,metalness:.85,roughness:.25});
+ function rounded(w,h,r){const sh=new PT.Shape();sh.moveTo(-w/2+r,-h/2);sh.lineTo(w/2-r,-h/2);sh.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);sh.lineTo(w/2,h/2-r);sh.quadraticCurveTo(w/2,h/2,w/2-r,h/2);sh.lineTo(-w/2+r,h/2);sh.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);sh.lineTo(-w/2,-h/2+r);sh.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);return sh}
+ const frame=rounded(3.2,6.5,.34),hole=rounded(2.94,6.19,.28);hole.closePath();frame.holes.push(hole);
+ const geo=new PT.ExtrudeGeometry(frame,{depth:.2,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.045,bevelThickness:.045,curveSegments:12});
+ const shell=new PT.Mesh(geo,pm);shell.position.z=-.12;ps.add(shell);
+ const glass=new PT.Mesh(new PT.ShapeGeometry(rounded(2.9,6.15,.28)),pg);glass.position.z=-.02;ps.add(glass);
+ [-1,1].forEach(side=>{const rail=new PT.Mesh(new PT.BoxGeometry(.045,5.7,.16),edge);rail.position.set(side*1.59,0,-.015);ps.add(rail)});
+ [[1,1.05,.08,.72],[-1,.75,.08,.42],[-1,.05,.08,.5]].forEach(([x,y,w,h])=>{const b=new PT.Mesh(new PT.BoxGeometry(w,h,.12),edge);b.position.set(x*1.6,y,.02);ps.add(b)});
+ const resizePhone3d=()=>{const w=phone.clientWidth+10,h=phone.clientHeight+10;pr.setSize(w,h,false);pc.aspect=w/h;pc.updateProjectionMatrix()};
+ if('ResizeObserver'in window)new ResizeObserver(resizePhone3d).observe(phone);else window.addEventListener('resize',resizePhone3d);
+ resizePhone3d();phoneCanvas.dataset.ready='true';
+}catch(err){phoneCanvas.dataset.ready='false';phoneCanvas.setAttribute('aria-label','مدل سه‌بعدی بدنه در این مرورگر در دسترس نیست')}}
 function phoneTransform(){phone.style.transform='rotateY('+pRotY+'deg) rotateX('+pRotX+'deg)'}
 phoneTransform();
 phone.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,textarea'))return;pDown=true;pX=e.clientX;pY=e.clientY;phone.setPointerCapture(e.pointerId);phone.style.transition='none'});
