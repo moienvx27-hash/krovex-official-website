@@ -114,14 +114,30 @@ footer{text-align:center;color:var(--mut);padding:60px 20px 30px;font-size:13px}
 @media(max-width:820px){.phone{width:min(290px,82vw);height:min(590px,160vw)}}
 @media(prefers-reduced-motion:reduce){.ph-orb-ring,.scr:after{animation:none}}
 
+
+.auth-open{border:1px solid #55e78a88;background:#102419;color:#c7ffd7;border-radius:12px;padding:9px 13px;font:inherit;font-size:13px;cursor:pointer}
+.auth-modal{position:fixed;inset:0;z-index:1000;background:#020805d9;backdrop-filter:blur(12px);display:none;place-items:center;padding:18px}
+.auth-modal[open]{display:grid}.auth-box{width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 25px 100px #0009;color:var(--tx)}
+.auth-box h3{margin:0 0 8px;font-size:22px}.auth-box p{color:var(--mut);font-size:13px;line-height:1.9}
+.auth-box label{display:block;font-size:13px;margin:12px 0 6px}.auth-box input{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--tx);font:inherit;direction:ltr;text-align:left}
+.auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.auth-actions button{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}.auth-actions .primary{background:#1b9b56;color:#fff;border-color:#1b9b56}.auth-status{min-height:26px;margin-top:12px;font-size:13px;color:var(--ac)}.auth-user{font-size:12px;color:var(--ac);max-width:180px;overflow-wrap:anywhere}
+@media(max-width:820px){.auth-open{padding:7px 9px;font-size:11px}.auth-box{padding:19px}}
+
 </style>
 </head>
 <body>
 <div class="bg"></div>
+<div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+<div class="auth-box"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">حساب KROVEX</span><button id="auth-close" type="button" aria-label="بستن" style="border:0;background:transparent;color:var(--tx);font-size:24px;cursor:pointer">×</button></div>
+<h3 id="auth-title">ورود به حساب</h3><p>ورود امن با سرویس احراز هویت Supabase. رمز عبور در سایت ذخیره نمی‌شود.</p>
+<label for="auth-email">ایمیل</label><input id="auth-email" type="email" autocomplete="email" placeholder="name@example.com">
+<label for="auth-password">گذرواژه</label><input id="auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="حداقل ۸ نویسه">
+<div class="auth-actions"><button class="primary" id="auth-signin" type="button">ورود</button><button id="auth-signup" type="button">ساخت حساب</button><button id="auth-reset" type="button">بازیابی رمز</button><button id="auth-signout" type="button" hidden>خروج</button></div>
+<div class="auth-status" id="auth-status" role="status" aria-live="polite"></div></div></div>
 <header>
 <a class="br" href="#home"><div class="logo" id="l0" style="--s:36px"></div>KROVEX</a>
 <nav><a href="#about">درباره ما</a><a href="#projects">پروژه‌ها</a><a href="#ai">KROVEX AI</a><a href="#roadmap">مسیر</a><a href="#news">اخبار</a><a href="#faq">پرسش‌ها</a><a href="#contact">ارتباط</a></nav>
-<button class="tg" id="tg" aria-label="تغییر تم">☼</button>
+<div style="display:flex;align-items:center;gap:9px"><span id="auth-user" class="auth-user" hidden></span><button class="auth-open" id="auth-open" type="button">ورود / ثبت‌نام</button><button class="tg" id="tg" aria-label="تغییر تم">☼</button></div>
 </header>
 
 <section class="hero" id="home">
@@ -219,6 +235,49 @@ footer{text-align:center;color:var(--mut);padding:60px 20px 30px;font-size:13px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+const KROVEX_SUPABASE_URL='https://idptmiyntxcleikqtswp.supabase.co';
+const KROVEX_SUPABASE_PUBLISHABLE_KEY='sb_publishable_rJavpeh3GhCHeCSIkeJDVg_swXynLhd';
+let kroAuth=null;
+const authModal=$('auth-modal'),authStatus=$('auth-status'),authUser=$('auth-user');
+function authMessage(m,bad=false){authStatus.textContent=m;authStatus.style.color=bad?'#ff8d8d':'var(--ac)'}
+function authShow(){authModal.setAttribute('open','');$('auth-email').focus()}
+function authHide(){authModal.removeAttribute('open')}
+function showAuthSession(session){
+ const logged=!!session?.user;authUser.hidden=!logged;authUser.textContent=logged?(session.user.email||'حساب فعال'):'';
+ $('auth-open').textContent=logged?'حساب من':'ورود / ثبت‌نام';
+ $('auth-signin').hidden=logged;$('auth-signup').hidden=logged;$('auth-reset').hidden=logged;$('auth-signout').hidden=!logged;
+}
+async function initKroAuth(){
+ if(!window.supabase?.createClient){authMessage('کتابخانهٔ ورود بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.',true);return}
+ kroAuth=window.supabase.createClient(KROVEX_SUPABASE_URL,KROVEX_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ const {data:{session}}=await kroAuth.auth.getSession();showAuthSession(session);
+ kroAuth.auth.onAuthStateChange((_event,next)=>showAuthSession(next));
+}
+$('auth-open').addEventListener('click',authShow);$('auth-close').addEventListener('click',authHide);
+authModal.addEventListener('click',e=>{if(e.target===authModal)authHide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')authHide()});
+$('auth-signin').addEventListener('click',async()=>{
+ const email=$('auth-email').value.trim(),password=$('auth-password').value;
+ if(!email||!password){authMessage('ایمیل و گذرواژه را وارد کنید.',true);return}
+ authMessage('در حال ورود…');const {data,error}=await kroAuth.auth.signInWithPassword({email,password});
+ if(error)authMessage('ورود ناموفق: '+error.message,true);else{showAuthSession(data.session);authMessage('ورود موفق بود.');setTimeout(authHide,700)}
+});
+$('auth-signup').addEventListener('click',async()=>{
+ const email=$('auth-email').value.trim(),password=$('auth-password').value;
+ if(!email||password.length<8){authMessage('ایمیل معتبر و گذرواژهٔ حداقل ۸ نویسه لازم است.',true);return}
+ authMessage('در حال ساخت حساب…');const {data,error}=await kroAuth.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
+ if(error)authMessage('ثبت‌نام ناموفق: '+error.message,true);else if(data.session){showAuthSession(data.session);authMessage('حساب ساخته شد و وارد شدید.')}else authMessage('حساب ساخته شد؛ ایمیل خود را برای تأیید بررسی کنید.');
+});
+$('auth-reset').addEventListener('click',async()=>{
+ const email=$('auth-email').value.trim();if(!email){authMessage('ابتدا ایمیل را وارد کنید.',true);return}
+ authMessage('در حال ارسال لینک بازیابی…');const {error}=await kroAuth.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ if(error)authMessage('ارسال ناموفق: '+error.message,true);else authMessage('اگر این ایمیل ثبت شده باشد، لینک بازیابی ارسال می‌شود.');
+});
+$('auth-signout').addEventListener('click',async()=>{
+ const {error}=await kroAuth.auth.signOut();if(error)authMessage('خروج ناموفق: '+error.message,true);else{showAuthSession(null);authMessage('با موفقیت خارج شدید.')}
+});
+
 const H=document.documentElement;
 $('tg').onclick=()=>{const d=getComputedStyle(H).getPropertyValue('--bg').trim()==='#07100b';H.dataset.theme=d?'light':'dark';$('tg').textContent=d?'☾':'☼'};
 
@@ -376,5 +435,6 @@ function rm(){
 rm();
 $('fb').onclick=()=>{$('fm').textContent='فرم نمایشی است؛ چیزی ارسال نشد. دریافت واقعی بازخورد به بک‌اند امن نیاز دارد.'};
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.min.js" onload="initKroAuth()"></script>
 </body>
 </html>
