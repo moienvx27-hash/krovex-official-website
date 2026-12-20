@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <title>KROVEX | خانه رسمی برند</title>
@@ -324,7 +324,18 @@ $('auth-signout').addEventListener('click',async()=>{
 });
 
 const H=document.documentElement;
-$('tg').onclick=()=>{const d=getComputedStyle(H).getPropertyValue('--bg').trim()==='#07100b';H.dataset.theme=d?'light':'dark';$('tg').textContent=d?'☾':'☼'};
+const themeButton=$('tg');
+function applyTheme(theme){
+ H.dataset.theme=theme;
+ themeButton.textContent=theme==='dark'?'☼':'☾';
+ themeButton.setAttribute('aria-label',theme==='dark'?'فعال‌کردن حالت روشن':'فعال‌کردن حالت تاریک');
+ const themeMeta=document.querySelector('meta[name="theme-color"]');
+ if(themeMeta)themeMeta.content=theme==='dark'?'#07100b':'#f2f8f4';
+ try{localStorage.setItem('krovex-theme',theme)}catch(_){}
+}
+try{const savedTheme=localStorage.getItem('krovex-theme');if(savedTheme==='dark'||savedTheme==='light')H.dataset.theme=savedTheme}catch(_){}
+applyTheme(H.dataset.theme==='dark'?'dark':'light');
+themeButton.addEventListener('click',()=>applyTheme(H.dataset.theme==='dark'?'light':'dark'));
 
 /* لوگوی K: حلقه ثابت، K همیشه می‌چرخد و با کشیدن چرخانده می‌شود */
 function spin(el,drag){
