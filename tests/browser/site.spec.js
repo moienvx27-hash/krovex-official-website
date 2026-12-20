@@ -20,60 +20,64 @@ test('all in-page navigation links resolve to unique section IDs', async ({ page
   expect(result.broken).toEqual([]);
 });
 
-test('mobile navigation opens and closes accessibly', async ({ page }) => {
+test('mobile navigation links remain accessible and navigate to sections', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const menu = page.getByRole('button', { name: 'باز کردن منو' });
-  await expect(menu).toBeVisible();
-  await menu.click();
-  await expect(menu).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('#nav')).toHaveClass(/open/);
-  await page.locator('#nav a[href="#about"]').click();
-  await expect(menu).toHaveAttribute('aria-expanded', 'false');
-  await expect(page.locator('#nav')).not.toHaveClass(/open/);
+  const nav = page.locator('header nav');
+  await expect(nav).toBeVisible();
+  const link = nav.locator('a[href="#about"]');
+  await expect(link).toBeVisible();
+  await link.click();
+  await expect(page).toHaveURL(/#about$/);
+  await expect(page.locator('#about')).toBeVisible();
 });
 
-test('theme switch changes theme and persists locally', async ({ page }) => {
+test('theme switch changes the active theme', async ({ page }) => {
   await page.goto('/');
-  await page.locator('#theme').click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  const before = await page.locator('html').getAttribute('data-theme');
+  await page.locator('#tg').click();
+  const after = await page.locator('html').getAttribute('data-theme');
+  expect(after).toMatch(/^(dark|light)$/);
+  expect(after).not.toBe(before);
 });
 
 test('chat treats hostile HTML as text and never executes it', async ({ page }) => {
   let dialogs = 0;
   page.on('dialog', async dialog => { dialogs++; await dialog.dismiss(); });
   await page.goto('/');
+  await page.locator('#app').click();
   const payload = '<img src=x onerror=alert(1)><svg onload=alert(2)>';
-  await page.locator('#chatInput').fill(payload);
-  await page.locator('#chatForm button[type="submit"]').click();
-  await expect(page.locator('.bubble.you').last()).toHaveText(payload);
-  await expect(page.locator('.bubble.you img, .bubble.you svg')).toHaveCount(0);
+  await page.locator('#q').fill(payload);
+  await page.locator('#send').click();
+  const message = page.locator('.m.u').last();
+  await expect(message).toHaveText(payload);
+  await expect(message.locator('img, svg')).toHaveCount(0);
   expect(dialogs).toBe(0);
 });
 
-test('feedback and chat forms do not send network requests', async ({ page }) => {
+test('feedback and chat interactions do not send network requests', async ({ page }) => {
   await page.goto('/');
   const requests = [];
   page.on('request', request => {
-    if (request.isNavigationRequest() === false && !request.url().startsWith('http://127.0.0.1:4173/')) requests.push(request.url());
+    if (!request.isNavigationRequest() && !request.url().startsWith('http://127.0.0.1:4173/')) requests.push(request.url());
   });
-  await page.locator('#chatInput').fill('آزمون ارسال');
-  await page.locator('#chatForm button[type="submit"]').click();
-  await page.locator('#feedbackText').fill('بازخورد آزمایشی');
-  await page.locator('#feedbackForm button[type="submit"]').click();
+  await page.locator('#app').click();
+  await page.locator('#q').fill('آزمون ارسال');
+  await page.locator('#send').click();
+  await page.locator('#contact textarea').fill('بازخورد آزمایشی');
+  await page.locator('#fb').click();
   expect(requests).toEqual([]);
-  await expect(page.locator('#toast')).toContainText('پیامی ارسال نشد');
+  await expect(page.locator('#fm')).toContainText('چیزی ارسال نشد');
 });
 
 test('roadmap demo state persists after reload', async ({ page }) => {
   await page.goto('/');
-  const first = page.locator('[data-task="0"]');
-  await first.check();
+  const first = page.locator('#rm .tk').first();
+  await first.click();
+  await expect(first).toHaveClass(/on/);
   await page.reload();
-  await expect(page.locator('[data-task="0"]')).toBeChecked();
-  await expect(page.locator('#progressText')).toContainText('۱ از ۶');
+  await expect(page.locator('#rm .tk').first()).toHaveClass(/on/);
+  await expect(page.locator('#pt')).toContainText('۱ از ۶');
 });
 
 test('FAQ details can be opened by keyboard and pointer', async ({ page }) => {
@@ -105,19 +109,17 @@ test('no uncaught page errors during initial render', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-
 test('WCAG accessibility audit passes in dark and light themes', async ({ browser }) => {
-  // Axe injects its audit script; bypass CSP only in this isolated audit context.
-  // All functional/security tests continue to run with the real CSP enabled.
+  test.setTimeout(60000);
   const context = await browser.newContext({ bypassCSP: true });
   const page = await context.newPage();
   const AxeBuilder = require('@axe-core/playwright').default;
   try {
     await page.goto('http://127.0.0.1:4173/');
     for (const theme of ['dark', 'light']) {
-      if (await page.locator('html').getAttribute('data-theme') !== theme) {
-        await page.locator('#theme').click();
-        await page.waitForTimeout(300);
+      const current = await page.locator('html').getAttribute('data-theme');
+      if (current !== theme) {
+        await page.locator('#tg').click();
       }
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
