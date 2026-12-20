@@ -47,9 +47,9 @@ test('chat treats hostile HTML as text and never executes it', async ({ page }) 
   await page.goto('/');
   await page.locator('#app').click();
   const payload = '<img src=x onerror=alert(1)><svg onload=alert(2)>';
-  await page.locator('#q').fill(payload);
-  await page.locator('#send').click();
-  const message = page.locator('.m.u').last();
+  await page.locator('#pa-input').fill(payload);
+  await page.locator('#pa-send').click();
+  const message = page.locator('.pa-msg.user').last();
   await expect(message).toHaveText(payload);
   await expect(message.locator('img, svg')).toHaveCount(0);
   expect(dialogs).toBe(0);
@@ -62,7 +62,7 @@ test('feedback and chat interactions do not send network requests', async ({ pag
     if (!request.isNavigationRequest() && !request.url().startsWith('http://127.0.0.1:4173/')) requests.push(request.url());
   });
   await page.locator('#app').click();
-  await page.locator('#q').fill('آزمون ارسال');
+  await page.locator('#pa-input').fill('آزمون ارسال');
   await page.locator('#send').click();
   await page.locator('#contact textarea').fill('بازخورد آزمایشی');
   await page.locator('#fb').click();
