@@ -48,7 +48,7 @@ h1{font-size:clamp(38px,8vw,80px);line-height:1.3;font-weight:800;background:lin
 .lab{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;margin-top:30px}
 .phone{width:290px;height:590px;border-radius:46px;padding:10px;background:linear-gradient(145deg,#2b3a32,#0a0f0c);box-shadow:0 0 0 2px #3a4d42,0 30px 80px var(--glow);position:relative;margin:auto}
 .notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:84px;height:22px;background:#000;border-radius:99px;z-index:5}
-.scr{position:relative;height:100%;border-radius:37px;overflow:hidden;background:linear-gradient(160deg,#0f3a24,#07100b 60%,#06303a);color:#e8f5ec}
+.scr{position:relative;height:100%;border-radius:37px;overflow:hidden;background:radial-gradient(ellipse at 50% 32%,#174b32 0,#0a2418 35%,#07100b 76%);color:#e8f5ec;isolation:isolate;touch-action:pan-y}.scr::before{content:"";position:absolute;inset:-35%;z-index:0;pointer-events:none;opacity:.34;background:radial-gradient(circle,#3dff8f 1px,transparent 1.8px);background-size:18px 18px;mask-image:radial-gradient(ellipse,#000 20%,transparent 72%);transform:rotate(var(--pattern-rotation,0deg)) scale(1.15);transition:transform .12s linear}.scr>*{z-index:1}.boot{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(ellipse at 50% 42%,#174b32,#07100b 72%);transition:opacity .7s ease,visibility .7s}.boot.done{opacity:0;visibility:hidden;pointer-events:none}.boot-brand{font-size:30px;font-weight:800;letter-spacing:5px;color:#eafff1;text-shadow:0 0 24px #3dff8f99;animation:brandRise 1.25s both}.boot-line{font-size:10px;letter-spacing:3px;color:#70dca0;opacity:0;animation:lineIn .6s 1s both}.boot-bot{width:116px;height:145px;position:relative;margin-top:12px;opacity:0;transform:translateY(55px) scale(.72);animation:botRise 1s 1.55s cubic-bezier(.2,.8,.2,1) forwards}.boot-bot .head{position:absolute;top:8px;left:34px;width:48px;height:42px;border:2px solid #76f5aa;border-radius:17px;background:linear-gradient(145deg,#294b3a,#07150d);box-shadow:0 0 22px #3dff8f55}.boot-bot .eyes{position:absolute;top:25px;left:47px;width:7px;height:7px;border-radius:50%;background:#3dff8f;box-shadow:20px 0 #3dff8f,0 0 12px #3dff8f}.boot-bot .body{position:absolute;top:58px;left:26px;width:64px;height:68px;border:2px solid #477c5c;border-radius:18px 18px 12px 12px;background:linear-gradient(145deg,#233d2d,#0a160e);box-shadow:inset 0 0 20px #3dff8f22,0 0 18px #3dff8f22}.boot-bot .core{position:absolute;top:80px;left:49px;width:18px;height:18px;border:2px solid #3dff8f;border-radius:50%;box-shadow:0 0 18px #3dff8f}.boot-caption{font-size:11px;color:#8da99a;opacity:0;animation:lineIn .6s 2s both}@keyframes brandRise{from{opacity:0;transform:translateY(18px);letter-spacing:12px}to{opacity:1;transform:none;letter-spacing:5px}}@keyframes lineIn{to{opacity:1}}@keyframes botRise{to{opacity:1;transform:translateY(0) scale(1)}}
 .sb{position:absolute;top:14px;inset-inline:24px;display:flex;justify-content:space-between;font-size:12px;z-index:4}
 .home{position:absolute;inset:0;padding:70px 22px}
 .app{background:none;border:0;display:grid;justify-items:center;gap:6px;font-size:12px;color:#fff;width:70px}
@@ -57,7 +57,7 @@ h1{font-size:clamp(38px,8vw,80px);line-height:1.3;font-weight:800;background:lin
 .scr.open .chat{transform:none;opacity:1;pointer-events:auto}
 .ch{display:flex;justify-content:space-between;align-items:center;padding:6px 16px;border-bottom:1px solid #3dff8f33}.ch em{font-size:11px;color:#3dff8f;font-style:normal}
 .msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.7}
-.m{max-width:86%;padding:8px 12px;border-radius:16px}
+.m{max-width:86%;padding:8px 12px;border-radius:16px;box-shadow:0 5px 16px #0002}.m.b{border:1px solid #3dff8f22}
 .m.b{background:#12261b;align-self:flex-end}
 .m.u{background:#3dff8f;color:#04120a;align-self:flex-start}
 .t{animation:bl 1s infinite}@keyframes bl{50%{opacity:.3}}
@@ -133,8 +133,8 @@ footer{text-align:center;color:var(--mut);padding:60px 20px 30px;font-size:13px}
 <div class="phone"><i class="notch"></i>
 <div class="scr" id="scr">
 <div class="sb"><b id="clk">9:41</b><span>▂▄▆ ▮</span></div>
-<div class="home"><button class="app" id="app"><span class="ic">K</span>KROVEX</button></div>
-<div class="chat"><div class="ch"><b>KROVEX</b><em>نمایشی</em></div>
+<div class="boot" id="boot"><div class="boot-brand">KROVEX</div><div class="boot-line">INTELLIGENCE · INTERACTION</div><div class="boot-bot" aria-hidden="true"><div class="head"></div><div class="eyes"></div><div class="body"></div><div class="core"></div></div><div class="boot-caption">در حال آماده‌سازی دستیار</div></div><div class="home"><div style="text-align:center;margin:10px 0 42px"><b style="font-size:17px;letter-spacing:3px">KROVEX</b><p style="font-size:10px;color:#91b6a0">YOUR INTELLIGENT SPACE</p></div><button class="app" id="app"><span class="ic">K</span>KROVEX AI</button><p style="text-align:center;font-size:10px;color:#8fa89a;margin-top:28px">برای شروع گفتگو روی دستیار بزن</p></div>
+<div class="chat"><div class="ch"><span style="display:flex;align-items:center;gap:8px"><span style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#153b27;color:#3dff8f;border:1px solid #3dff8f66;font-weight:800">K</span><span><b>KROVEX AI</b><small style="display:block;color:#8fa89a;font-size:10px">دستیار هوشمند · آنلاین نمایشی</small></span></span><em>نسخه آزمایشی</em></div>
 <div class="msgs" id="msgs"></div><div class="chips" id="chips"></div>
 <div class="inp"><input id="q" placeholder="بپرس..." autocomplete="off"><button id="send" aria-label="ارسال">↑</button></div></div>
 <button class="hb" id="hb" aria-label="خانه"></button>
@@ -190,8 +190,8 @@ spin($('l0'),false);spin($('l1'),true);
 
 /* گوشی و دستیار نمایشی */
 const scr=$('scr'),msgs=$('msgs');
-$('app').onclick=()=>{scr.classList.add('open');if(!msgs.children.length)say('سلام! من دستیار نمایشی KROVEX‌ام. هر چی درباره پروژه می‌خوای بپرس.','b')};
-$('hb').onclick=()=>scr.classList.remove('open');
+let booted=false;setTimeout(()=>{booted=true;$('boot').classList.add('done')},3200);$('app').onclick=()=>{if(!booted){booted=true;$('boot').classList.add('done')}scr.classList.add('open');if(!msgs.children.length)say('سلام! 👋 من دستیار نمایشی KROVEX AI هستم. چطور می‌تونم کمکت کنم؟','b')};
+$('hb').onclick=()=>scr.classList.remove('open');let dragPattern=false,px=0,patternAngle=0;scr.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,.chat'))return;dragPattern=true;px=e.clientX;scr.setPointerCapture(e.pointerId)});scr.addEventListener('pointermove',e=>{if(!dragPattern)return;patternAngle+=(e.clientX-px)*.55;px=e.clientX;scr.style.setProperty('--pattern-rotation',patternAngle+'deg')});['pointerup','pointercancel'].forEach(t=>scr.addEventListener(t,()=>dragPattern=false));
 $('clk').textContent=new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
 const n=s=>s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/ؤ/g,'و').replace(/[\u200c\u064B-\u065F]/g,'');
 const KB=[
@@ -243,13 +243,13 @@ if(window.THREE){try{
  [-.1,.1].forEach(x=>add(sp(.05),G,x,.02,.36,hd));add(cyl(.03,.25),M,0,.46,0,hd);add(sp(.06),G,0,.6,0,hd);
  const rs=()=>{const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
  new ResizeObserver(rs).observe(box);rs();
- let ry=.6,vy=0,dr=false,lx=0,vis=true;const base=RM?0:.007;
- cv.addEventListener('pointerdown',e=>{dr=true;lx=e.clientX;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
- cv.addEventListener('pointermove',e=>{if(dr){const d=e.clientX-lx;lx=e.clientX;ry+=d*.013;vy=d*.013}});
+ let ry=.6,rx=0,vy=0,vx=0,dr=false,lx=0,ly=0,vis=true;const base=RM?0:.007;
+ cv.addEventListener('pointerdown',e=>{dr=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+ cv.addEventListener('pointermove',e=>{if(dr){const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;ry+=dx*.013;rx=Math.max(-.32,Math.min(.32,rx+dy*.009));vy=dx*.013;vx=dy*.009}});
  ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{dr=false;cv.style.cursor='grab'}));
  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(box);
- (function f(t){requestAnimationFrame(f);if(!vis)return;if(!dr){vy+=(base-vy)*.03;ry+=vy}
-  const s=t/1000;R.rotation.y=ry;aL.rotation.x=Math.sin(s*1.4)*.1;aR.rotation.x=-Math.sin(s*1.4)*.1;hd.rotation.y=Math.sin(s*.8)*.18;c.rotation.z=s;r.render(sc,cam)})(0);
+ (function f(t){requestAnimationFrame(f);if(!vis)return;if(!dr){vy+=(base-vy)*.03;vx*=.94;ry+=vy;rx+=vx;rx*=.995}
+  const s=t/1000;R.rotation.y=ry;R.rotation.x=rx;aL.rotation.x=Math.sin(s*1.4)*.1;aR.rotation.x=-Math.sin(s*1.4)*.1;hd.rotation.y=Math.sin(s*.8)*.18;c.rotation.z=s;r.render(sc,cam)})(0);
 }catch(e){box.querySelector('.hint').textContent='مرورگر شما نمایش سه‌بعدی را پشتیبانی نمی‌کند.'}}
 else box.querySelector('.hint').textContent='بارگذاری نمایش سه‌بعدی ناموفق بود.';
 
