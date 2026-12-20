@@ -104,3 +104,18 @@ test('no uncaught page errors during initial render', async ({ page }) => {
   await page.waitForLoadState('networkidle');
   expect(errors).toEqual([]);
 });
+
+
+test('WCAG accessibility audit passes in dark and light themes', async ({ page }) => {
+  const AxeBuilder = require('@axe-core/playwright').default;
+  await page.goto('/');
+  for (const theme of ['dark', 'light']) {
+    if (await page.locator('html').getAttribute('data-theme') !== theme) {
+      await page.locator('#theme').click();
+    }
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect(results.violations, `accessibility violations in ${theme} theme`).toEqual([]);
+  }
+});
