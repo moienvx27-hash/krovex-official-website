@@ -72,6 +72,20 @@ test('3D robot canvas initializes and responds to drag', async ({ page }) => {
   await expect(canvas).toHaveAttribute('data-dragged', 'true');
 });
 
+test('real account entry opens an accessible authentication panel', async ({ page }) => {
+  await page.goto('/');
+  const open = page.getByRole('button', { name: 'ورود / ثبت‌نام' });
+  await expect(open).toBeVisible();
+  await open.click();
+  const dialog = page.getByRole('dialog', { name: 'ورود به حساب' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByLabel('ایمیل')).toBeVisible();
+  await expect(dialog.getByLabel('گذرواژه')).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'ساخت حساب' })).toBeVisible();
+  await dialog.getByRole('button', { name: 'بستن' }).click();
+  await expect(dialog).toBeHidden();
+});
+
 test('chat treats hostile HTML as text and never executes it', async ({ page }) => {
   let dialogs = 0;
   page.on('dialog', async dialog => { dialogs++; await dialog.dismiss(); });
