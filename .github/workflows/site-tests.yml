@@ -1,0 +1,36 @@
+name: KROVEX website browser tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: دریافت کد
+        uses: actions/checkout@v4
+      - name: آماده‌سازی Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: نصب وابستگی‌ها
+        run: npm install
+      - name: نصب مرورگر Chromium
+        run: npx playwright install --with-deps chromium
+      - name: اجرای آزمون‌های مرورگر (۱۰ بار برای هر پروژه)
+        run: npm run test:e2e
+        env:
+          CI: true
