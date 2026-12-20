@@ -330,6 +330,7 @@ renderChat();renderMemory();
 const cv=$('cv'),box=cv.parentElement;
 if(window.THREE){try{
  const T=THREE,r=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+ cv.dataset.ready='true';
  const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,100);cam.position.set(0,1.9,8.8);cam.lookAt(0,1.85,0);
  sc.add(new T.AmbientLight(0x88aa99,.8));
  const p1=new T.PointLight(0x3dff8f,2.2,30);p1.position.set(4,4,5);sc.add(p1);
@@ -354,7 +355,7 @@ if(window.THREE){try{
  new ResizeObserver(rs).observe(box);rs();
  let ry=.6,rx=0,vy=0,vx=0,dr=false,lx=0,ly=0,vis=true;const base=RM?0:.007;
  cv.addEventListener('pointerdown',e=>{dr=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
- cv.addEventListener('pointermove',e=>{if(dr){const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;ry+=dx*.013;rx=Math.max(-.32,Math.min(.32,rx+dy*.009));vy=dx*.013;vx=dy*.009}});
+ cv.addEventListener('pointermove',e=>{if(dr){cv.dataset.dragged='true';const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;ry+=dx*.013;rx=Math.max(-.32,Math.min(.32,rx+dy*.009));vy=dx*.013;vx=dy*.009}});
  ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{dr=false;cv.style.cursor='grab'}));
  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(box);
  (function f(t){requestAnimationFrame(f);if(!vis)return;if(!dr){vy+=(base-vy)*.03;vx*=.94;ry+=vy;rx+=vx;rx*=.995}
