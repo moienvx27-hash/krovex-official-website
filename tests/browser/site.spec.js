@@ -63,7 +63,7 @@ test('feedback and chat interactions do not send network requests', async ({ pag
   });
   await page.locator('#app').click();
   await page.locator('#pa-input').fill('آزمون ارسال');
-  await page.locator('#send').click();
+  await page.locator('#pa-send').click();
   await page.locator('#contact textarea').fill('بازخورد آزمایشی');
   await page.locator('#fb').click();
   expect(requests).toEqual([]);
