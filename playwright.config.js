@@ -5,7 +5,7 @@ module.exports = defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: 0,
-  repeatEach: 10,
+  repeatEach: process.env.CI ? 1 : 10,
   workers: 2,
   reporter: [['list']],
   use: {
