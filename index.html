@@ -84,6 +84,31 @@ footer{text-align:center;color:var(--mut);padding:60px 20px 30px;font-size:13px}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 @media(max-width:820px){.hero,.lab{grid-template-columns:1fr}.hero{min-height:auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* KROVEX immersive device + native-feeling app UI */
+.phone{perspective:1300px;transform-style:preserve-3d;will-change:transform;transition:box-shadow .3s}
+.phone:before,.phone:after{content:"";position:absolute;z-index:7;top:118px;width:4px;height:74px;background:linear-gradient(#65766b,#17221b);box-shadow:0 0 0 1px #111;border-radius:4px}
+.phone:before{right:-5px}.phone:after{left:-5px;top:170px;height:48px}
+.scr{background:radial-gradient(ellipse at 50% 18%,#1d5938 0,#0a2418 38%,#050d08 100%)}
+.scr:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(135deg,transparent 35%,#3dff8f0b 50%,transparent 65%);background-size:220% 220%;animation:screenSheen 9s linear infinite}
+@keyframes screenSheen{to{background-position:220% 220%}}
+.home{padding:58px 15px 26px;overflow:auto}
+.ph-head{display:flex;align-items:center;justify-content:space-between;font-size:10px;letter-spacing:1.6px}.ph-mark{font-size:16px;font-weight:800;color:#e8fff0}.ph-live{color:#8eae9b;letter-spacing:0}.ph-live i,.pa-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#3dff8f;box-shadow:0 0 9px #3dff8f;margin-left:5px}
+.ph-greet{margin-top:22px}.ph-greet small{color:#8eae9b}.ph-greet h3{font-size:19px;margin:2px 0}.ph-greet p{font-size:10px;color:#9ab7a5}
+.ph-orb{height:142px;display:grid;place-items:center;position:relative;margin:8px 0 12px}.ph-orb-ring{position:absolute;width:118px;height:118px;border:1px solid #3dff8f66;border-radius:50%;box-shadow:0 0 35px #3dff8f1c,inset 0 0 30px #3dff8f16;animation:orbspin 14s linear infinite}.ph-orb-ring:before,.ph-orb-ring:after{content:"";position:absolute;inset:10px;border:1px dashed #3dff8f66;border-radius:50%}.ph-orb-ring:after{inset:-9px;border-color:#00d4c055;transform:rotateX(68deg)}.ph-orb-k{font-size:58px;font-weight:800;color:#b9ffd2;text-shadow:0 0 24px #3dff8f}.ph-orb>span{position:absolute;bottom:0;font:8px monospace;letter-spacing:2px;color:#73c995}@keyframes orbspin{to{transform:rotate(360deg)}}
+.ph-appgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.ph-tile{min-height:91px;text-align:right;border:1px solid #3dff8f36;border-radius:14px;background:linear-gradient(145deg,#153324,#0b1a11);padding:10px;color:#effff4;display:flex;flex-direction:column;gap:2px}.ph-tile:active{transform:scale(.97)}.ph-tile b{font-size:20px;color:#3dff8f}.ph-tile span{font-size:11px;font-weight:700}.ph-tile small{font-size:9px;color:#8eae9b}.ph-footnote{text-align:center;color:#71917e;font-size:8px;margin-top:12px}
+.phone-app{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;padding:45px 0 28px;background:radial-gradient(ellipse at 80% 0,#173d28,#07120b 55%);opacity:0;visibility:hidden;transform:translateX(-18px) scale(.98);transition:opacity .25s,transform .25s,visibility .25s}.phone-app.active{opacity:1;visibility:visible;transform:none}
+.pa-top{height:54px;flex:none;display:flex;align-items:center;gap:10px;padding:0 13px;border-bottom:1px solid #3dff8f24}.pa-top>div{display:flex;flex-direction:column;line-height:1.5}.pa-top b{font-size:12px}.pa-top small{font-size:8px;color:#8eae9b}.pa-back{width:32px;height:32px;border-radius:10px;border:1px solid #3dff8f44;background:#102719;color:#3dff8f}.pa-dot{margin-right:auto}
+.pa-view{flex:1;overflow:auto;padding:12px;scrollbar-width:thin;scrollbar-color:#28633e transparent}.pa-intro{text-align:center;padding:8px 0}.pa-avatar{width:52px;height:52px;border-radius:17px;margin:auto;display:grid;place-items:center;font-size:25px;font-weight:800;color:#3dff8f;border:1px solid #3dff8f88;background:#102a1b;box-shadow:0 0 22px #3dff8f22}.pa-intro h3{font-size:13px;margin:8px 0 3px}.pa-intro p,.pa-note{font-size:10px;line-height:1.9;color:#91ad9b}
+.pa-suggestions{display:flex;gap:5px;overflow:auto;margin:8px 0}.pa-suggestions button{flex:none;border:1px solid #3dff8f4a;background:#102719;color:#baffd0;border-radius:20px;padding:5px 8px;font-size:9px}
+.pa-messages{display:flex;flex-direction:column;gap:7px;padding:6px 0}.pa-msg{max-width:90%;font-size:11px;line-height:1.8;padding:8px 10px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere}.pa-msg.bot{align-self:flex-end;background:#13291b;border:1px solid #3dff8f25}.pa-msg.user{align-self:flex-start;background:#3dff8f;color:#06150b}
+.pa-compose{display:flex;gap:6px;padding:7px 10px 4px;border-top:1px solid #3dff8f24}.pa-compose input{min-width:0;flex:1;background:#102319;border:1px solid #3dff8f3d;border-radius:20px;padding:7px 10px;color:#fff;font:10px Vazirmatn}.pa-compose button{width:32px;border:0;border-radius:50%;background:#3dff8f;color:#04120a;font-weight:800}
+.pa-tool{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;margin:7px 0;border:1px solid #3dff8f33;border-radius:12px;background:#102319;font-size:11px}.pa-tool span{font-size:9px;color:#91ad9b}.pa-tool-result{margin-top:12px;padding:12px;border-radius:12px;background:#0d1d13;border:1px solid #3dff8f2b;color:#baffd0;font-size:11px;white-space:pre-wrap}
+#memory-input{width:100%;min-height:88px;margin:12px 0 7px;background:#102319;border:1px solid #3dff8f3d;border-radius:12px;color:#fff;padding:9px;font:11px Vazirmatn}.pa-primary{width:100%;padding:8px;border:0;border-radius:12px;background:#3dff8f;color:#04120a;font:700 11px Vazirmatn}.memory-item{padding:9px;margin-top:7px;border:1px solid #3dff8f2b;border-radius:10px;font-size:10px;color:#d9f5e1;white-space:pre-wrap}
+.pa-setting{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid #3dff8f24;font-size:10px}.pa-setting button{border:1px solid #3dff8f55;background:#102719;color:#baffd0;border-radius:10px;padding:5px 9px;font:10px Vazirmatn}
+@media(max-width:820px){.phone{width:min(290px,82vw);height:min(590px,160vw)}}
+@media(prefers-reduced-motion:reduce){.ph-orb-ring,.scr:after{animation:none}}
+
 </style>
 </head>
 <body>
@@ -133,10 +158,29 @@ footer{text-align:center;color:var(--mut);padding:60px 20px 30px;font-size:13px}
 <div class="phone"><i class="notch"></i>
 <div class="scr" id="scr">
 <div class="sb"><b id="clk">9:41</b><span>▂▄▆ ▮</span></div>
-<div class="boot" id="boot"><div class="boot-brand">KROVEX</div><div class="boot-line">INTELLIGENCE · INTERACTION</div><div class="boot-bot" aria-hidden="true"><div class="head"></div><div class="eyes"></div><div class="body"></div><div class="core"></div></div><div class="boot-caption">در حال آماده‌سازی دستیار</div></div><div class="home"><div style="text-align:center;margin:10px 0 42px"><b style="font-size:17px;letter-spacing:3px">KROVEX</b><p style="font-size:10px;color:#91b6a0">YOUR INTELLIGENT SPACE</p></div><button class="app" id="app"><span class="ic">K</span>KROVEX AI</button><p style="text-align:center;font-size:10px;color:#8fa89a;margin-top:28px">برای شروع گفتگو روی دستیار بزن</p></div>
-<div class="chat"><div class="ch"><span style="display:flex;align-items:center;gap:8px"><span style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#153b27;color:#3dff8f;border:1px solid #3dff8f66;font-weight:800">K</span><span><b>KROVEX AI</b><small style="display:block;color:#8fa89a;font-size:10px">دستیار هوشمند · آنلاین نمایشی</small></span></span><em>نسخه آزمایشی</em></div>
-<div class="msgs" id="msgs"></div><div class="chips" id="chips"></div>
-<div class="inp"><input id="q" placeholder="بپرس..." autocomplete="off"><button id="send" aria-label="ارسال">↑</button></div></div>
+<div class="boot" id="boot"><div class="boot-brand">KROVEX</div><div class="boot-line">INTELLIGENCE · INTERACTION</div><div class="boot-bot" aria-hidden="true"><div class="head"></div><div class="eyes"></div><div class="body"></div><div class="core"></div></div><div class="boot-caption">در حال آماده‌سازی دستیار</div></div><div class="home" id="phone-home">
+<div class="ph-head"><span class="ph-mark">KROVEX</span><span class="ph-live"><i></i> فضای شخصی</span></div>
+<div class="ph-greet"><small>خوش برگشتی</small><h3>سلام، همراه آینده!</h3><p>مرکز فرمان هوشمند تو آماده است.</p></div>
+<div class="ph-orb"><div class="ph-orb-ring"></div><div class="ph-orb-k">K</div><span>CORE ONLINE · LOCAL UI</span></div>
+<div class="ph-appgrid">
+<button class="ph-tile" data-page="assistant"><b>✧</b><span>دستیار هوشمند</span><small>گفتگو و یادداشت</small></button>
+<button class="ph-tile" data-page="tools"><b>⌘</b><span>ابزارها</span><small>ابزارهای کاربردی</small></button>
+<button class="ph-tile" data-page="memory"><b>◈</b><span>حافظه من</span><small>یادداشت‌های محلی</small></button>
+<button class="ph-tile" data-page="settings"><b>⚙</b><span>تنظیمات</span><small>کنترل تجربه</small></button>
+</div><div class="ph-footnote">نسخه تعاملی محلی · داده‌ها روی همین دستگاه</div>
+</div>
+<div class="phone-app" id="phone-app">
+<div class="pa-top"><button class="pa-back" id="pa-back" aria-label="بازگشت">⌂</button><div><b id="pa-title">دستیار هوشمند</b><small id="pa-sub">KROVEX AI · فضای محلی</small></div><span class="pa-dot"></span></div>
+<div class="pa-view" id="pa-view">
+<div class="pa-intro"><div class="pa-avatar">K</div><h3>سلام! من همراه KROVEX هستم.</h3><p>می‌توانم در این نسخه، گفتگوها و یادداشت‌های محلی را مدیریت کنم. اتصال به مدل هوش مصنوعی هنوز فعال نیست.</p></div>
+<div class="pa-suggestions"><button data-prompt="برای شروع پروژه یک برنامه مرحله‌ای بده">برنامه‌ریزی پروژه</button><button data-prompt="یک ایده را به کارهای کوچک تقسیم کن">تقسیم کار</button><button data-prompt="یک یادداشت جدید بساز">یادداشت جدید</button></div>
+<div class="pa-messages" id="pa-messages"><div class="pa-msg bot">سلام! از کجا شروع کنیم؟</div></div>
+</div>
+<div class="pa-compose"><input id="pa-input" placeholder="پیامت را بنویس..." autocomplete="off"><button id="pa-send">↑</button></div>
+</div>
+<div class="phone-app" id="tools-page"><div class="pa-top"><button class="pa-back" data-home>⌂</button><div><b>ابزارها</b><small>ابزارهای کاربردی محلی</small></div></div><div class="pa-view"><div class="pa-tool" data-tool="timer"><b>◷ تایمر تمرکز</b><span>۲۵ دقیقه تمرکز</span></div><div class="pa-tool" data-tool="notes"><b>▤ یادداشت سریع</b><span>ثبت یادداشت روی دستگاه</span></div><div class="pa-tool" data-tool="check"><b>✓ فهرست کارها</b><span>مدیریت کارهای روزانه</span></div><div class="pa-tool-result" id="tool-result">یک ابزار را انتخاب کن.</div></div></div>
+<div class="phone-app" id="memory-page"><div class="pa-top"><button class="pa-back" data-home>⌂</button><div><b>حافظه من</b><small>ذخیره‌سازی محلی و قابل پاک‌سازی</small></div></div><div class="pa-view"><p class="pa-note">یادداشت‌های این بخش فقط در مرورگر همین دستگاه ذخیره می‌شوند؛ این حافظه ابری یا حافظه مدل هوش مصنوعی نیست.</p><textarea id="memory-input" placeholder="یادداشت خودت را بنویس..."></textarea><button class="pa-primary" id="memory-save">ذخیره یادداشت</button><div id="memory-list"></div></div></div>
+<div class="phone-app" id="settings-page"><div class="pa-top"><button class="pa-back" data-home>⌂</button><div><b>تنظیمات</b><small>کنترل‌های محلی اپ</small></div></div><div class="pa-view"><div class="pa-setting"><span>لرزش و حرکت رابط</span><button id="motion-toggle">فعال</button></div><div class="pa-setting"><span>حذف تاریخچه گفتگو</span><button id="clear-chat">پاک‌کردن</button></div><div class="pa-setting"><span>پاک‌سازی یادداشت‌ها</span><button id="clear-memory">پاک‌کردن</button></div><p class="pa-note">هیچ اطلاعاتی به سرور ارسال نمی‌شود. این نسخه به حساب کاربری یا سرویس ابری متصل نیست.</p></div></div>
 <button class="hb" id="hb" aria-label="خانه"></button>
 </div></div>
 <div class="rbt"><canvas id="cv"></canvas><div class="rl"><span>۱٫۸۰ متر، هم‌اندازه انسان</span></div><div class="hint">با دست بکش تا بچرخد</div></div>
@@ -265,6 +309,41 @@ function rm(){
 }
 rm();
 $('fb').onclick=()=>{$('fm').textContent='فرم نمایشی است؛ چیزی ارسال نشد. دریافت واقعی بازخورد به بک‌اند امن نیاز دارد.'};
+/* Functional local KROVEX app: no simulated server claims */
+const scr=$('scr'),phone=$('phone'),home=$('phone-home');
+let appPage='home',motion=true;
+const appPages={assistant:$('phone-app'),tools:$('tools-page'),memory:$('memory-page'),settings:$('settings-page')};
+function showPage(name){appPage=name;home.style.display=name==='home'?'block':'none';Object.entries(appPages).forEach(([k,v])=>v.classList.toggle('active',k===name));if(name==='memory')renderMemory();if(name==='assistant')$('pa-input').focus({preventScroll:true});}
+document.querySelectorAll('.ph-tile').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-home],#pa-back').forEach(b=>b.addEventListener('click',()=>showPage('home')));
+$('hb').onclick=()=>{showPage('home');scr.classList.remove('open')};
+$('clk').textContent=new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+let booted=false;setTimeout(()=>{booted=true;$('boot').classList.add('done')},3200);
+$('app').onclick=()=>{booted=true;$('boot').classList.add('done');scr.classList.add('open');showPage('home')};
+document.querySelectorAll('[data-page]').forEach(()=>{});
+/* phone is a real draggable 3D object; the screen pattern follows its rotation */
+let pDown=false,pX=0,pY=0,pRotY=-8,pRotX=3,pVel=0;
+function phoneTransform(){phone.style.transform='rotateY('+pRotY+'deg) rotateX('+pRotX+'deg)'}
+phoneTransform();
+phone.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,textarea'))return;pDown=true;pX=e.clientX;pY=e.clientY;phone.setPointerCapture(e.pointerId);phone.style.transition='none'});
+phone.addEventListener('pointermove',e=>{if(!pDown)return;const dx=e.clientX-pX,dy=e.clientY-pY;pX=e.clientX;pY=e.clientY;pRotY=Math.max(-32,Math.min(32,pRotY+dx*.55));pRotX=Math.max(-15,Math.min(15,pRotX-dy*.35));pVel=dx*.1;phoneTransform();scr.style.setProperty('--pattern-rotation',(pRotY*1.5)+'deg')});
+function releasePhone(){if(!pDown)return;pDown=false;phone.style.transition='transform .45s cubic-bezier(.2,.8,.2,1)';pRotY=Math.max(-25,Math.min(25,pRotY+pVel*2));phoneTransform()}
+phone.addEventListener('pointerup',releasePhone);phone.addEventListener('pointercancel',releasePhone);
+let chatHistory=[];try{chatHistory=JSON.parse(localStorage.getItem('kx_chat')||'[]')}catch(e){}
+function renderChat(){const box=$('pa-messages');box.innerHTML='';if(!chatHistory.length){const m=document.createElement('div');m.className='pa-msg bot';m.textContent='سلام! از کجا شروع کنیم؟';box.append(m);return}chatHistory.forEach(x=>{const m=document.createElement('div');m.className='pa-msg '+x.role;m.textContent=x.text;box.append(m)});box.scrollTop=box.scrollHeight}
+function localReply(t){const q=t.toLowerCase();if(/سلام|درود/.test(q))return'سلام! خوش اومدی. می‌تونیم یک یادداشت بسازیم یا کارها رو مرتب کنیم.';if(/یادداشت/.test(q))return'برای ذخیره یادداشت، از بخش «حافظه من» استفاده کن. یادداشت‌ها فقط روی همین دستگاه می‌مانند.';if(/پروژه|برنامه|مرحله/.test(q))return'پیشنهاد: ۱) هدف را دقیق کن ۲) کار را به گام‌های کوچک تقسیم کن ۳) هر گام را آزمایش کن ۴) نتیجه و خطاها را ثبت کن.';if(/ابزار|تایمر/.test(q))return'از صفحه خانه وارد «ابزارها» شو؛ تایمر تمرکز، یادداشت سریع و فهرست کارها در دسترس‌اند.';if(/هوش|مدل|آنلاین|سرور/.test(q))return'این نسخه رابط و ابزارهای محلی را واقعاً اجرا می‌کند، اما هنوز به مدل زبانی یا بک‌اند ابری متصل نیست. من پاسخ هوش مصنوعی زنده را جعل نمی‌کنم.';return'این نسخه فعلاً ابزارهای محلی و پاسخ‌های پایه دارد، نه مدل زبانی متصل. می‌توانی درخواستت را به‌صورت یادداشت ذخیره کنی یا از ابزارهای صفحه خانه استفاده کنی.'}
+function sendLocal(){const input=$('pa-input'),t=input.value.trim();if(!t)return;chatHistory.push({role:'user',text:t},{role:'bot',text:localReply(t)});chatHistory=chatHistory.slice(-40);try{localStorage.setItem('kx_chat',JSON.stringify(chatHistory))}catch(e){}input.value='';renderChat()}
+$('pa-send').onclick=sendLocal;$('pa-input').addEventListener('keydown',e=>{if(e.key==='Enter')sendLocal()});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{$('pa-input').value=b.dataset.prompt;sendLocal()});
+$('clear-chat').onclick=()=>{chatHistory=[];try{localStorage.removeItem('kx_chat')}catch(e){}renderChat()};
+let memories=[];try{memories=JSON.parse(localStorage.getItem('kx_memories')||'[]')}catch(e){}
+function renderMemory(){const list=$('memory-list');list.innerHTML='';memories.forEach((v,i)=>{const d=document.createElement('div');d.className='memory-item';d.textContent=(i+1)+'. '+v;list.append(d)})}
+$('memory-save').onclick=()=>{const v=$('memory-input').value.trim();if(!v)return;memories.push(v);try{localStorage.setItem('kx_memories',JSON.stringify(memories))}catch(e){}$('memory-input').value='';renderMemory()};
+$('clear-memory').onclick=()=>{memories=[];try{localStorage.removeItem('kx_memories')}catch(e){}renderMemory()};
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{const out=$('tool-result');if(b.dataset.tool==='timer'){let left=25*60;out.textContent='تایمر تمرکز شروع شد: ۲۵:۰۰';if(window.kxTimer)clearInterval(window.kxTimer);window.kxTimer=setInterval(()=>{left--;out.textContent='زمان باقی‌مانده: '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(left<=0){clearInterval(window.kxTimer);out.textContent='زمان تمرکز تمام شد!'}},1000)}else if(b.dataset.tool==='notes'){showPage('memory');$('memory-input').focus()}else{out.textContent='فهرست کارها: هدف امروز را مشخص کن، یک کار مهم را انتخاب کن و پس از پایان علامت بزن.'}});
+$('motion-toggle').onclick=()=>{motion=!motion;$('motion-toggle').textContent=motion?'فعال':'خاموش';phone.style.transition=motion?'transform .45s':'none';document.querySelector('.ph-orb-ring').style.animation=motion?'orbspin 14s linear infinite':'none'};
+renderChat();renderMemory();
+
 </script>
 </body>
 </html>
