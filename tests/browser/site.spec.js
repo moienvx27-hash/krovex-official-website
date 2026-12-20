@@ -41,6 +41,22 @@ test('theme switch changes the active theme', async ({ page }) => {
   expect(after).not.toBe(before);
 });
 
+test('phone has a real Three.js chassis and responds to touch or pointer drag', async ({ page }) => {
+  await page.goto('/');
+  const chassis = page.locator('#phone3d');
+  await expect(chassis).toBeVisible();
+  await expect(chassis).toHaveAttribute('data-ready', 'true');
+  const phone = page.locator('#phone');
+  const before = await phone.evaluate(el => getComputedStyle(el).transform);
+  const bounds = await phone.boundingBox();
+  await page.mouse.move(bounds.x + bounds.width * 0.5, bounds.y + bounds.height * 0.45);
+  await page.mouse.down();
+  await page.mouse.move(bounds.x + bounds.width * 0.72, bounds.y + bounds.height * 0.52, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(() => phone.evaluate(el => getComputedStyle(el).transform)).not.toBe(before);
+  await expect(phone.locator('#scr')).toBeVisible();
+});
+
 test('chat treats hostile HTML as text and never executes it', async ({ page }) => {
   let dialogs = 0;
   page.on('dialog', async dialog => { dialogs++; await dialog.dismiss(); });
