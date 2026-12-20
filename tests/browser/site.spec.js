@@ -58,6 +58,20 @@ test('phone has a real Three.js chassis and responds to touch or pointer drag', 
   await expect(phone.locator('#scr')).toBeVisible();
 });
 
+test('3D robot canvas initializes and responds to drag', async ({ page }) => {
+  await page.goto('/');
+  const canvas = page.locator('#cv');
+  await canvas.scrollIntoViewIfNeeded();
+  await expect(canvas).toBeVisible();
+  await expect(canvas).toHaveAttribute('data-ready', 'true');
+  const bounds = await canvas.boundingBox();
+  await page.mouse.move(bounds.x + bounds.width * 0.45, bounds.y + bounds.height * 0.45);
+  await page.mouse.down();
+  await page.mouse.move(bounds.x + bounds.width * 0.7, bounds.y + bounds.height * 0.5, { steps: 6 });
+  await page.mouse.up();
+  await expect(canvas).toHaveAttribute('data-dragged', 'true');
+});
+
 test('chat treats hostile HTML as text and never executes it', async ({ page }) => {
   let dialogs = 0;
   page.on('dialog', async dialog => { dialogs++; await dialog.dismiss(); });
