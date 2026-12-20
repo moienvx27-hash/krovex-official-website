@@ -117,6 +117,7 @@ test('WCAG accessibility audit passes in dark and light themes', async ({ browse
     for (const theme of ['dark', 'light']) {
       if (await page.locator('html').getAttribute('data-theme') !== theme) {
         await page.locator('#theme').click();
+        await page.waitForTimeout(300);
       }
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
