@@ -47,6 +47,7 @@ test('phone has a real Three.js chassis and responds to touch or pointer drag', 
   await expect(chassis).toBeVisible();
   await expect(chassis).toHaveAttribute('data-ready', 'true');
   const phone = page.locator('#phone');
+  await phone.scrollIntoViewIfNeeded();
   const before = await phone.evaluate(el => getComputedStyle(el).transform);
   const notch = await phone.locator('.notch').boundingBox();
   await page.mouse.move(notch.x + notch.width / 2, notch.y + notch.height / 2);
