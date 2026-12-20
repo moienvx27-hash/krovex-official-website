@@ -232,34 +232,72 @@ function spin(el,drag){
 }
 spin($('l0'),false);spin($('l1'),true);
 
-/* گوشی و دستیار نمایشی */
-const scr=$('scr'),msgs=$('msgs');
-let booted=false;setTimeout(()=>{booted=true;$('boot').classList.add('done')},3200);$('app').onclick=()=>{if(!booted){booted=true;$('boot').classList.add('done')}scr.classList.add('open');if(!msgs.children.length)say('سلام! 👋 من دستیار نمایشی KROVEX AI هستم. چطور می‌تونم کمکت کنم؟','b')};
-$('hb').onclick=()=>scr.classList.remove('open');let dragPattern=false,px=0,patternAngle=0;scr.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,.chat'))return;dragPattern=true;px=e.clientX;scr.setPointerCapture(e.pointerId)});scr.addEventListener('pointermove',e=>{if(!dragPattern)return;patternAngle+=(e.clientX-px)*.55;px=e.clientX;scr.style.setProperty('--pattern-rotation',patternAngle+'deg')});['pointerup','pointercancel'].forEach(t=>scr.addEventListener(t,()=>dragPattern=false));
-$('clk').textContent=new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
-const n=s=>s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/ؤ/g,'و').replace(/[\u200c\u064B-\u065F]/g,'');
-const KB=[
-[['سلام','درود','hi'],'سلام! خوش اومدی. درباره KROVEX بپرس.'],
-[['چیه','چیست','معرفی','برند'],'KROVEX یه برند پروژه‌محوره برای پژوهش، طراحی و ساخت محصولات نرم‌افزاری و هوشمند.'],
-[['ai','هوش','دستیار'],'KROVEX AI یه دستیار فارسی‌محوره با گفتگوی متنی و صوتی، حافظه قابل کنترل و اپراتورهای محدود. هنوز در حال پژوهش و طراحیه.'],
-[['پروژه','محصول'],'سه تا خط داریم: KROVEX AI (در حال پژوهش و طراحی)، محصولات نرم‌افزاری (در حال برنامه‌ریزی) و پژوهش و نوآوری (بلندمدت).'],
-[['مسیر','مرحله','توسعه','نقشه'],'مسیرمون مرحله‌ایه: هویت بصری، محتوای عمومی، اخبار و پرسش‌ها، بازخورد امن، بک‌اند و پنل مدیریت و در آخر آزمون و انتشار.'],
-[['امن','حریم','داده','خصوصی'],'اطلاعات عمومی از داده‌های خصوصی جدا نگه داشته می‌شه. کلیدها و جزئیات حساس امنیتی هیچ‌وقت منتشر نمی‌شن.'],
-[['ارتباط','تماس','روبیکا','کانال','آیدی'],'کانال رسمی‌مون توی روبیکا @KROVEXSTUDIO هست. آیدی مؤسس هم @Pv_VEXORX.'],
-[['مولف','موسس','سازنده'],'KROVEX رو یه مؤسس و برنامه‌نویس با تلاش شخصی می‌سازه. آیدیش @Pv_VEXORX هست.'],
-[['واقعی','سرور','مدل','نمایشی'],'من فعلاً فقط یه نمونه‌ی نمایشی‌ام با جواب‌های از پیش نوشته‌شده و به مدل یا سرور واقعی وصل نیستم.'],
-[['آماده','رایگان','قیمت','هزینه'],'KROVEX AI هنوز برای استفاده عمومی آماده نیست. هدف دسترسی رایگانه، ولی دامنه و میزبانی ممکنه هزینه داشته باشه.']
-];
-function say(t,c){const m=document.createElement('div');m.className='m '+c;m.textContent=t;msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;return m}
-function ask(t){
- t=t.trim();if(!t)return;say(t,'u');const w=say('...','b t');
- const q=n(t);let best=null,sc=0;
- KB.forEach(e=>{const c=e[0].filter(k=>q.includes(n(k))).length;if(c>sc){sc=c;best=e[1]}});
- setTimeout(()=>{w.className='m b';w.textContent=best||'من فقط درباره KROVEX می‌دونم. از پروژه‌ها، KROVEX AI، امنیت یا مسیر توسعه بپرس.';msgs.scrollTop=msgs.scrollHeight},650);
+/* KROVEX phone app — local interactive functionality */
+const scr=$('scr'),phone=$('phone'),home=$('phone-home');
+const pages={assistant:$('phone-app'),tools:$('tools-page'),memory:$('memory-page'),settings:$('settings-page')};
+let currentPage='home',motion=true;
+function showPage(name){
+ currentPage=name;home.style.display=name==='home'?'block':'none';
+ Object.entries(pages).forEach(([k,v])=>v.classList.toggle('active',k===name));
+ if(name==='memory')renderMemory();
+ if(name==='assistant')renderChat();
 }
-const qi=$('q');$('send').onclick=()=>{ask(qi.value);qi.value=''};
-qi.onkeydown=e=>{if(e.key==='Enter'){ask(qi.value);qi.value=''}};
-['KROVEX چیه؟','پروژه‌ها','امنیت','ارتباط','واقعیه؟'].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>ask(c);$('chips').appendChild(b)});
+document.querySelectorAll('.ph-tile').forEach(el=>el.addEventListener('click',()=>showPage(el.dataset.page)));
+document.querySelectorAll('[data-home],#pa-back').forEach(el=>el.addEventListener('click',()=>showPage('home')));
+$('hb').onclick=()=>showPage('home');
+$('clk').textContent=new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+let booted=false;
+function finishBoot(){booted=true;$('boot').classList.add('done')}
+setTimeout(finishBoot,3200);
+$('app').onclick=()=>{finishBoot();scr.classList.add('open');showPage('assistant')};
+/* Phone tilt: drag anywhere except controls; 3D robot has its own pointer controls below. */
+let pDown=false,pX=0,pY=0,pRotY=-8,pRotX=3,pVel=0;
+function phoneTransform(){phone.style.transform='rotateY('+pRotY+'deg) rotateX('+pRotX+'deg)'}
+phoneTransform();
+phone.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,textarea'))return;pDown=true;pX=e.clientX;pY=e.clientY;phone.setPointerCapture(e.pointerId);phone.style.transition='none'});
+phone.addEventListener('pointermove',e=>{if(!pDown)return;const dx=e.clientX-pX,dy=e.clientY-pY;pX=e.clientX;pY=e.clientY;pRotY=Math.max(-32,Math.min(32,pRotY+dx*.5));pRotX=Math.max(-14,Math.min(14,pRotX-dy*.3));pVel=dx*.08;phoneTransform();scr.style.setProperty('--pattern-rotation',pRotY+'deg')});
+function releasePhone(){if(!pDown)return;pDown=false;phone.style.transition='transform .4s ease';pRotY=Math.max(-25,Math.min(25,pRotY+pVel));phoneTransform()}
+phone.addEventListener('pointerup',releasePhone);phone.addEventListener('pointercancel',releasePhone);
+let chatHistory=[];try{chatHistory=JSON.parse(localStorage.getItem('kx_chat')||'[]')}catch(e){chatHistory=[]}
+function renderChat(){
+ const box=$('pa-messages');box.innerHTML='';
+ if(!chatHistory.length){const m=document.createElement('div');m.className='pa-msg bot';m.textContent='سلام! از کجا شروع کنیم؟';box.append(m);return}
+ chatHistory.forEach(x=>{const m=document.createElement('div');m.className='pa-msg '+x.role;m.textContent=x.text;box.append(m)});
+ box.scrollTop=box.scrollHeight;
+}
+function localReply(t){
+ const q=t.toLowerCase();
+ if(/سلام|درود/.test(q))return'سلام! خوش اومدی. می‌تونیم از ابزارها و یادداشت‌های محلی استفاده کنیم.';
+ if(/یادداشت/.test(q))return'برای ذخیره یادداشت وارد بخش «حافظه من» شو.';
+ if(/پروژه|برنامه|مرحله/.test(q))return'برای شروع: هدف را مشخص کن، آن را به گام‌های کوچک تقسیم کن، هر گام را آزمایش کن و نتیجه را ثبت کن.';
+ if(/ابزار|تایمر/.test(q))return'از صفحه خانه بخش «ابزارها» را باز کن؛ تایمر تمرکز و یادداشت سریع در دسترس‌اند.';
+ if(/هوش|مدل|سرور|آنلاین/.test(q))return'این رابط و ابزارهای محلی کار می‌کنند، اما هنوز به مدل زبانی یا بک‌اند ابری متصل نیستند.';
+ return'این نسخه پاسخ‌گوی هوشمند ابری نیست؛ اما می‌توانی از ابزارها و یادداشت‌های محلی KROVEX استفاده کنی.';
+}
+function sendLocal(){
+ const input=$('pa-input'),t=input.value.trim();if(!t)return;
+ chatHistory.push({role:'user',text:t},{role:'bot',text:localReply(t)});
+ chatHistory=chatHistory.slice(-40);try{localStorage.setItem('kx_chat',JSON.stringify(chatHistory))}catch(e){}
+ input.value='';renderChat();
+}
+$('pa-send').onclick=sendLocal;$('pa-input').addEventListener('keydown',e=>{if(e.key==='Enter')sendLocal()});
+document.querySelectorAll('[data-prompt]').forEach(el=>el.onclick=()=>{$('pa-input').value=el.dataset.prompt;sendLocal()});
+$('clear-chat').onclick=()=>{chatHistory=[];try{localStorage.removeItem('kx_chat')}catch(e){}renderChat()};
+let memories=[];try{memories=JSON.parse(localStorage.getItem('kx_memories')||'[]')}catch(e){memories=[]}
+function renderMemory(){const list=$('memory-list');list.innerHTML='';memories.forEach((v,i)=>{const d=document.createElement('div');d.className='memory-item';d.textContent=(i+1)+'. '+v;list.append(d)})}
+$('memory-save').onclick=()=>{const v=$('memory-input').value.trim();if(!v)return;memories.push(v);try{localStorage.setItem('kx_memories',JSON.stringify(memories))}catch(e){}$('memory-input').value='';renderMemory()};
+$('clear-memory').onclick=()=>{memories=[];try{localStorage.removeItem('kx_memories')}catch(e){}renderMemory()};
+document.querySelectorAll('[data-tool]').forEach(el=>el.onclick=()=>{
+ const out=$('tool-result');
+ if(el.dataset.tool==='timer'){
+  let left=25*60;out.textContent='تایمر تمرکز شروع شد: ۲۵:۰۰';
+  if(window.kxTimer)clearInterval(window.kxTimer);
+  window.kxTimer=setInterval(()=>{left--;out.textContent='زمان باقی‌مانده: '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(left<=0){clearInterval(window.kxTimer);out.textContent='زمان تمرکز تمام شد!'}},1000);
+ }else if(el.dataset.tool==='notes'){showPage('memory');$('memory-input').focus()}
+ else out.textContent='فهرست کارها: یک هدف امروز انتخاب کن، آن را انجام بده و نتیجه را ثبت کن.';
+});
+$('motion-toggle').onclick=()=>{motion=!motion;$('motion-toggle').textContent=motion?'فعال':'خاموش';document.querySelector('.ph-orb-ring').style.animation=motion?'orbspin 14s linear infinite':'none'};
+renderChat();renderMemory();
 
 /* ربات سه‌بعدی هم‌اندازه انسان */
 const cv=$('cv'),box=cv.parentElement;
@@ -309,41 +347,6 @@ function rm(){
 }
 rm();
 $('fb').onclick=()=>{$('fm').textContent='فرم نمایشی است؛ چیزی ارسال نشد. دریافت واقعی بازخورد به بک‌اند امن نیاز دارد.'};
-/* Functional local KROVEX app: no simulated server claims */
-const scr=$('scr'),phone=$('phone'),home=$('phone-home');
-let appPage='home',motion=true;
-const appPages={assistant:$('phone-app'),tools:$('tools-page'),memory:$('memory-page'),settings:$('settings-page')};
-function showPage(name){appPage=name;home.style.display=name==='home'?'block':'none';Object.entries(appPages).forEach(([k,v])=>v.classList.toggle('active',k===name));if(name==='memory')renderMemory();if(name==='assistant')$('pa-input').focus({preventScroll:true});}
-document.querySelectorAll('.ph-tile').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-document.querySelectorAll('[data-home],#pa-back').forEach(b=>b.addEventListener('click',()=>showPage('home')));
-$('hb').onclick=()=>{showPage('home');scr.classList.remove('open')};
-$('clk').textContent=new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
-let booted=false;setTimeout(()=>{booted=true;$('boot').classList.add('done')},3200);
-$('app').onclick=()=>{booted=true;$('boot').classList.add('done');scr.classList.add('open');showPage('home')};
-document.querySelectorAll('[data-page]').forEach(()=>{});
-/* phone is a real draggable 3D object; the screen pattern follows its rotation */
-let pDown=false,pX=0,pY=0,pRotY=-8,pRotX=3,pVel=0;
-function phoneTransform(){phone.style.transform='rotateY('+pRotY+'deg) rotateX('+pRotX+'deg)'}
-phoneTransform();
-phone.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,textarea'))return;pDown=true;pX=e.clientX;pY=e.clientY;phone.setPointerCapture(e.pointerId);phone.style.transition='none'});
-phone.addEventListener('pointermove',e=>{if(!pDown)return;const dx=e.clientX-pX,dy=e.clientY-pY;pX=e.clientX;pY=e.clientY;pRotY=Math.max(-32,Math.min(32,pRotY+dx*.55));pRotX=Math.max(-15,Math.min(15,pRotX-dy*.35));pVel=dx*.1;phoneTransform();scr.style.setProperty('--pattern-rotation',(pRotY*1.5)+'deg')});
-function releasePhone(){if(!pDown)return;pDown=false;phone.style.transition='transform .45s cubic-bezier(.2,.8,.2,1)';pRotY=Math.max(-25,Math.min(25,pRotY+pVel*2));phoneTransform()}
-phone.addEventListener('pointerup',releasePhone);phone.addEventListener('pointercancel',releasePhone);
-let chatHistory=[];try{chatHistory=JSON.parse(localStorage.getItem('kx_chat')||'[]')}catch(e){}
-function renderChat(){const box=$('pa-messages');box.innerHTML='';if(!chatHistory.length){const m=document.createElement('div');m.className='pa-msg bot';m.textContent='سلام! از کجا شروع کنیم؟';box.append(m);return}chatHistory.forEach(x=>{const m=document.createElement('div');m.className='pa-msg '+x.role;m.textContent=x.text;box.append(m)});box.scrollTop=box.scrollHeight}
-function localReply(t){const q=t.toLowerCase();if(/سلام|درود/.test(q))return'سلام! خوش اومدی. می‌تونیم یک یادداشت بسازیم یا کارها رو مرتب کنیم.';if(/یادداشت/.test(q))return'برای ذخیره یادداشت، از بخش «حافظه من» استفاده کن. یادداشت‌ها فقط روی همین دستگاه می‌مانند.';if(/پروژه|برنامه|مرحله/.test(q))return'پیشنهاد: ۱) هدف را دقیق کن ۲) کار را به گام‌های کوچک تقسیم کن ۳) هر گام را آزمایش کن ۴) نتیجه و خطاها را ثبت کن.';if(/ابزار|تایمر/.test(q))return'از صفحه خانه وارد «ابزارها» شو؛ تایمر تمرکز، یادداشت سریع و فهرست کارها در دسترس‌اند.';if(/هوش|مدل|آنلاین|سرور/.test(q))return'این نسخه رابط و ابزارهای محلی را واقعاً اجرا می‌کند، اما هنوز به مدل زبانی یا بک‌اند ابری متصل نیست. من پاسخ هوش مصنوعی زنده را جعل نمی‌کنم.';return'این نسخه فعلاً ابزارهای محلی و پاسخ‌های پایه دارد، نه مدل زبانی متصل. می‌توانی درخواستت را به‌صورت یادداشت ذخیره کنی یا از ابزارهای صفحه خانه استفاده کنی.'}
-function sendLocal(){const input=$('pa-input'),t=input.value.trim();if(!t)return;chatHistory.push({role:'user',text:t},{role:'bot',text:localReply(t)});chatHistory=chatHistory.slice(-40);try{localStorage.setItem('kx_chat',JSON.stringify(chatHistory))}catch(e){}input.value='';renderChat()}
-$('pa-send').onclick=sendLocal;$('pa-input').addEventListener('keydown',e=>{if(e.key==='Enter')sendLocal()});
-document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{$('pa-input').value=b.dataset.prompt;sendLocal()});
-$('clear-chat').onclick=()=>{chatHistory=[];try{localStorage.removeItem('kx_chat')}catch(e){}renderChat()};
-let memories=[];try{memories=JSON.parse(localStorage.getItem('kx_memories')||'[]')}catch(e){}
-function renderMemory(){const list=$('memory-list');list.innerHTML='';memories.forEach((v,i)=>{const d=document.createElement('div');d.className='memory-item';d.textContent=(i+1)+'. '+v;list.append(d)})}
-$('memory-save').onclick=()=>{const v=$('memory-input').value.trim();if(!v)return;memories.push(v);try{localStorage.setItem('kx_memories',JSON.stringify(memories))}catch(e){}$('memory-input').value='';renderMemory()};
-$('clear-memory').onclick=()=>{memories=[];try{localStorage.removeItem('kx_memories')}catch(e){}renderMemory()};
-document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{const out=$('tool-result');if(b.dataset.tool==='timer'){let left=25*60;out.textContent='تایمر تمرکز شروع شد: ۲۵:۰۰';if(window.kxTimer)clearInterval(window.kxTimer);window.kxTimer=setInterval(()=>{left--;out.textContent='زمان باقی‌مانده: '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(left<=0){clearInterval(window.kxTimer);out.textContent='زمان تمرکز تمام شد!'}},1000)}else if(b.dataset.tool==='notes'){showPage('memory');$('memory-input').focus()}else{out.textContent='فهرست کارها: هدف امروز را مشخص کن، یک کار مهم را انتخاب کن و پس از پایان علامت بزن.'}});
-$('motion-toggle').onclick=()=>{motion=!motion;$('motion-toggle').textContent=motion?'فعال':'خاموش';phone.style.transition=motion?'transform .45s':'none';document.querySelector('.ph-orb-ring').style.animation=motion?'orbspin 14s linear infinite':'none'};
-renderChat();renderMemory();
-
 </script>
 </body>
 </html>
