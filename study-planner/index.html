@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172554"><title>برنامه‌ریز امتحانات من</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#182238;--muted:#667085;--blue:#3157d5;--line:#e6eaf2;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{background:linear-gradient(135deg,#172554,#3157d5);color:white;padding:25px 18px 28px;border-radius:0 0 24px 24px}
+.wrap{max-width:850px;margin:auto;padding:0 14px}h1{font-size:24px;margin:0 0 5px}header p{margin:0;color:#e0e7ff;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{background:#ffffff18;border:1px solid #ffffff30;border-radius:13px;padding:9px;text-align:center}.stat b{display:block;font-size:18px}.stat small{font-size:11px;color:#e0e7ff}
+main{padding:16px 0 35px}.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0;box-shadow:0 3px 12px #15264a08}
+h2{font-size:18px;margin:0 0 10px}.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:4px}.tab{border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px;padding:9px 13px;font:inherit;white-space:nowrap}.tab.active{background:var(--blue);color:white;border-color:var(--blue)}
+.progressrow{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}.bar{height:9px;background:#edf0f6;border-radius:20px;overflow:hidden;margin:8px 0 13px}.fill{height:100%;width:0;background:var(--green);transition:width .2s}
+.session{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:11px 0;border-top:1px solid var(--line);align-items:start}.time{font-weight:bold;color:var(--blue);font-size:13px}.session label{display:flex;gap:9px;align-items:flex-start}.session input{width:18px;height:18px;margin-top:5px;accent-color:var(--green)}.session strong{display:block;font-size:14px}.session small{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.subject{border:1px solid var(--line);border-radius:13px;padding:12px}.subject h3{font-size:15px;margin:0 0 5px}.subject p{font-size:12px;color:var(--muted);margin:0}
+details{border-top:1px solid var(--line);padding:10px 0}summary{font-weight:bold;cursor:pointer}details p,details li{font-size:13px;color:#475467}
+textarea{width:100%;min-height:100px;border:1px solid var(--line);border-radius:11px;padding:10px;font:inherit;font-size:13px;resize:vertical}button.action{border:0;background:var(--blue);color:white;padding:9px 13px;border-radius:10px;font:inherit;margin:7px 0;cursor:pointer}.hint{background:#fff8e8;border:1px solid #f4dfaa;border-radius:12px;padding:11px;font-size:12px;color:#694c12}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:10px}
+@media(max-width:520px){.stats{gap:6px}.stat{padding:7px 3px}.stat b{font-size:16px}.session{grid-template-columns:90px 1fr}.grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="wrap"><h1>برنامه‌ریز امتحانات من 📚</h1><p>چهار روز تمرکز هوشمندانه؛ عربی تا درس ۵، انگلیسی تا درس ۴ و فارسی تا درس ۸</p>
+<div class="stats"><div class="stat"><b>۶ ساعت</b><small>مطالعه مفید روزانه</small></div><div class="stat"><b>۱۱:۰۰</b><small>شروع مطالعه</small></div><div class="stat"><b>۱۵ دقیقه</b><small>استراحت بین جلسات</small></div></div></div></header>
+<main class="wrap">
+<section class="panel"><h2>برنامه روزانه</h2><div class="tabs" id="tabs">
+<button class="tab active" data-day="0">سه‌شنبه ۲۲ دسامبر</button><button class="tab" data-day="1">چهارشنبه ۲۳ دسامبر</button><button class="tab" data-day="2">پنجشنبه ۲۴ دسامبر</button><button class="tab" data-day="3">جمعه ۲۵ دسامبر</button></div>
+<div class="progressrow"><span id="dayname">پیشرفت سه‌شنبه</span><b id="pct">۰٪</b></div><div class="bar"><div class="fill" id="fill"></div></div><div id="sessions"></div></section>
+<section class="panel"><h2>هدف‌های اصلی</h2><div class="grid">
+<div class="subject"><h3>عربی</h3><p>درس ۱ تا ۵ · واژگان، ترجمه، قواعد، تمرین و جزوه</p></div><div class="subject"><h3>انگلیسی</h3><p>درس ۱ تا ۴ · لغت، متن، مکالمه، دستور و سؤال</p></div><div class="subject"><h3>فارسی</h3><p>درس ۱ تا ۸ · معنی، واژگان، املا، دستور و آرایه‌ها</p></div><div class="subject"><h3>روش هر جلسه</h3><p>۴۰ دقیقه یادگیری، ۱۵ دقیقه تمرین، ۵ دقیقه یادآوری بدون کتاب</p></div></div></section>
+<section class="panel"><h2>جزوه مرور سریع و نمونه سؤال تمرینی</h2><p class="hint">این سؤال‌ها تمرینی و عمومی‌اند، نه سؤال رسمی کتاب یا امتحان. برای جزوه دقیق مطابق کتاب، عکس صفحات یا نام دقیق درس‌ها لازم است.</p>
+<details open><summary>عربی — مرور و سؤال</summary><ul><li>واژگان هر درس را در دو ستون عربی و معنی فارسی بنویس و از خودت بپرس.</li><li>برای هر متن، جمله‌به‌جمله ترجمه کن و فعل‌ها و ضمیرها را مشخص کن.</li><li>قواعد هر درس را با یک مثال از کتاب و یک مثال ساخته خودت خلاصه کن.</li></ul><p><b>نمونه سؤال:</b> معنی واژه‌های مشخص‌شده را بنویس؛ یک جمله را ترجمه کن؛ فعل جمله را پیدا کن؛ قاعده درس را با مثال توضیح بده.</p></details>
+<details><summary>انگلیسی — مرور و سؤال</summary><ul><li>برای هر لغت، معنی و یک جمله کوتاه بنویس.</li><li>متن و مکالمه هر درس را بلند بخوان و مفهوم را بدون نگاه‌کردن بگو.</li><li>ساختارهای دستوری هر درس را در قالب مثبت، منفی و پرسشی مرور کن.</li></ul><p><b>نمونه سؤال:</b> جای خالی را با واژه مناسب کامل کن؛ جمله را منفی یا پرسشی کن؛ مکالمه را خلاصه کن؛ پنج لغت را ترجمه کن.</p></details>
+<details><summary>فارسی — مرور و سؤال</summary><ul><li>معنی واژه‌ها و عبارت‌های مهم هر درس را با صدای بلند توضیح بده.</li><li>املاهای دشوار را جدا کن و بدون نگاه‌کردن بنویس.</li><li>قواعد دستوری و آرایه‌هایی را که معلم گفته، همراه نمونه ثبت کن.</li></ul><p><b>نمونه سؤال:</b> معنی یک بیت یا عبارت را بنویس؛ مترادف و متضاد را مشخص کن؛ نقش واژه را تعیین کن؛ یک متن کوتاه را از نظر املا اصلاح کن.</p></details></section>
+<section class="panel"><h2>یادداشت و اشکال‌های من</h2><p style="font-size:12px;color:#667085">یادداشت‌ها را در این بخش بنویس و برای مرور بعدی نگه دار.</p><textarea id="notes" placeholder="مثلاً: عربی درس ۳ — ترجمه بند دوم را دوباره تمرین کنم..."></textarea><button class="action" id="copy">کپی یادداشت‌ها</button></section>
+<section class="panel"><h2>یادآوری مهم</h2><p style="font-size:13px;margin:0">بین جلسه‌ها ۱۵ دقیقه استراحت کن، آب و خوراکی مناسب بخور و خواب شبانه‌ات را حفظ کن. اگر خسته شدی، کیفیت یادگیری از تمام‌کردن اجباری جدول مهم‌تر است.</p></section>
+</main><footer>برنامه شخصی مطالعه · قابل استفاده در مرورگر گوشی</footer>
+<script>
+const data=[
+["سه‌شنبه",[["۱۱:۰۰ تا ۱۲:۰۰","عربی — درس ۱ و ۲","لغات، ترجمه و خواندن متن"],["۱۲:۱۵ تا ۱۳:۱۵","انگلیسی — درس ۱","لغات، متن و مکالمه"],["۱۳:۳۰ تا ۱۴:۳۰","فارسی — درس ۱ و ۲","معنی، واژگان و املا"],["۱۴:۴۵ تا ۱۵:۴۵","عربی — درس ۱ و ۲","قواعد، جزوه و تمرین"],["۱۶:۰۰ تا ۱۷:۰۰","انگلیسی — درس ۱","قواعد و سؤال‌های تمرینی"],["۱۷:۱۵ تا ۱۸:۱۵","فارسی — درس ۱ و ۲","قواعد، جزوه و سؤال"]]],
+["چهارشنبه",[["۱۱:۰۰ تا ۱۲:۰۰","عربی — درس ۳","لغات، ترجمه و متن"],["۱۲:۱۵ تا ۱۳:۱۵","انگلیسی — درس ۲","لغات، متن و مکالمه"],["۱۳:۳۰ تا ۱۴:۳۰","فارسی — درس ۳ و ۴","معنی، واژگان و املا"],["۱۴:۴۵ تا ۱۵:۴۵","عربی — درس ۳","قواعد و مرور درس‌های قبل"],["۱۶:۰۰ تا ۱۷:۰۰","انگلیسی — درس ۲","قواعد و سؤال‌های تمرینی"],["۱۷:۱۵ تا ۱۸:۱۵","فارسی — درس ۳ و ۴","قواعد، جزوه و سؤال"]]],
+["پنجشنبه",[["۱۱:۰۰ تا ۱۲:۰۰","عربی — درس ۴","لغات، ترجمه و متن"],["۱۲:۱۵ تا ۱۳:۱۵","انگلیسی — درس ۳","لغات، متن و مکالمه"],["۱۳:۳۰ تا ۱۴:۳۰","فارسی — درس ۵ و ۶","معنی، واژگان و املا"],["۱۴:۴۵ تا ۱۵:۴۵","عربی — درس ۵","لغات و قواعد درس ۴ و ۵"],["۱۶:۰۰ تا ۱۷:۰۰","انگلیسی — درس ۳","قواعد و سؤال‌های تمرینی"],["۱۷:۱۵ تا ۱۸:۱۵","فارسی — درس ۵ و ۶","قواعد، جزوه و سؤال"]]],
+["جمعه",[["۱۱:۰۰ تا ۱۲:۰۰","عربی — مرور درس ۱ تا ۵","قواعد و ترجمه از حفظ"],["۱۲:۱۵ تا ۱۳:۱۵","انگلیسی — درس ۴","لغات، متن و مکالمه"],["۱۳:۳۰ تا ۱۴:۳۰","فارسی — درس ۷ و ۸","معنی، واژگان و املا"],["۱۴:۴۵ تا ۱۵:۴۵","عربی — آزمون تمرینی","سؤال و رفع اشکال"],["۱۶:۰۰ تا ۱۷:۰۰","انگلیسی — مرور درس ۱ تا ۴","قواعد و آزمون تمرینی"],["۱۷:۱۵ تا ۱۸:۱۵","فارسی — مرور درس ۱ تا ۸","قواعد و آزمون تمرینی"]]]
+];
+let day=0;const checked={};const tabs=[...document.querySelectorAll('.tab')];
+function render(){tabs.forEach((b,i)=>b.classList.toggle('active',i===day));document.getElementById('dayname').textContent='پیشرفت '+data[day][0];const root=document.getElementById('sessions');root.innerHTML='';data[day][1].forEach((s,i)=>{const key=day+'-'+i;const row=document.createElement('div');row.className='session';row.innerHTML='<div class="time">'+s[0]+'</div><label><input type="checkbox" '+(checked[key]?'checked':'')+'><span><strong>'+s[1]+'</strong><small>'+s[2]+'</small><br><span class="tag">۶۰ دقیقه</span></span></label>';row.querySelector('input').addEventListener('change',e=>{checked[key]=e.target.checked;update()});root.appendChild(row)});update()}
+function update(){const count=data[day][1].filter((_,i)=>checked[day+'-'+i]).length;const pct=Math.round(count/6*100);document.getElementById('pct').textContent=pct+'٪';document.getElementById('fill').style.width=pct+'%'}
+tabs.forEach((b,i)=>b.addEventListener('click',()=>{day=i;render()}));render();
+document.getElementById('copy').addEventListener('click',async()=>{const t=document.getElementById('notes');try{await navigator.clipboard.writeText(t.value);document.getElementById('copy').textContent='کپی شد'}catch(e){t.select();document.execCommand('copy');document.getElementById('copy').textContent='کپی شد'}});
+</script></body></html>
